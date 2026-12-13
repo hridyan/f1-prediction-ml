@@ -1,6 +1,6 @@
 # F1 Podium Predictor
 
-A model that predicts each driver's chance of finishing on the podium, using qualifying and recent-form data. Built to make a prediction for the 2026 Las Vegas Grand Prix before the race. The day-by-day plan is in [ROADMAP.md](ROADMAP.md).
+A model that predicts each driver's chance of finishing on the podium, using qualifying and recent-form data. Built to make a prediction for the 2026 Las Vegas Grand Prix before the race.
 
 ## Data
 
@@ -191,14 +191,70 @@ Why none of them was kept:
 
 The lesson: race results and qualifying data have run out of new information. Anything built from them overlaps with grid and form. Beating the grid would need information it doesn't already have, such as race pace from long runs in FP2 (lap-by-lap data, not downloaded yet).
 
-### Frozen model
+### Changes that were kept
 
-Logistic regression on the 8 features, `LogisticRegression()` with default settings (`C=1.0`, L2 penalty), features scaled with `StandardScaler`, each race's probabilities rescaled to add up to 3. No tuning after this point.
+What did help was changing the shape of features already in the model, not adding new information. Each change was tested on its own against the version before it, on the same split. Log loss is on the raw probabilities (before the rescale to 3), as in the table above.
 
-For the Las Vegas prediction it is refitted on 2022 up to the latest 2026 race, and the features for the Vegas drivers are built with the same functions as the training data, from qualifying and earlier races only.
+| Feature set | 2025 winner | 2025 podium | 2025 log loss | 2026 winner | 2026 podium | 2026 log loss |
+| --- | --- | --- | --- | --- | --- | --- |
+| 8 features, raw `Grid` | 54.2% | 2.29 | 0.211 | 60.0% | 1.90 | 0.233 |
+| `LogGrid` instead of `Grid` | 62.5% | 2.33 | 0.196 | 70.0% | 1.90 | 0.227 |
+| **`LogGrid` + `GridPaceInteraction`** | 62.5% | **2.42** | **0.192** | 70.0% | 1.90 | **0.222** |
 
-Still to come:
+**`LogGrid` = ln(`Grid`).** Logistic regression is linear in each feature, so with raw `Grid` the step from P1 to P2 changes the score exactly as much as P15 to P16. In reality the front of the grid matters far more. The log stretches the front and squashes the back: ln 1 = 0, ln 2 = 0.69, but ln 15 = 2.71 and ln 16 = 2.77. This one change closed most of the gap to the grid on the winner (+2 races in 2025, +2 in 2026). `Grid` stays raw in the data, because the baselines need it.
 
-- Dry run on 2026 São Paulo (round 20), treated as if the race hadn't happened yet. The features built from qualifying must match the ones in `races_clean.csv`.
-- The Las Vegas prediction, committed before the race.
-- After the race: a conditional logit (a softmax over the drivers in each race), which compares drivers against each other instead of scoring each one alone.
+An `isPole` flag (1 for the pole sitter) was also tried on 2025:
+
+| Grid features | 2025 winner | 2025 podium |
+| --- | --- | --- |
+| Raw `Grid` only | 54.2% | 2.29 |
+| `isPole` | 58.3% | 2.25 |
+| **`LogGrid`** | **62.5%** | 2.33 |
+| `LogGrid` + `isPole` | 54.2% | 2.38 |
+
+`isPole` carries almost the same information as `LogGrid` (`LogGrid` is 0 exactly on pole), so with both in the model the weight is split between them and the result is less stable. `LogGrid` alone was kept.
+
+**`GridPaceInteraction`** = (`LogGrid` − mean) × (`DriverForm` − mean), with both means taken from 2022–2024 only. With the product in the model alongside both originals, the score becomes
+
+$$
+z = (a + c \cdot \text{DriverForm}) \cdot \text{LogGrid} + b \cdot \text{DriverForm} + \dots
+$$
+
+so the cost of starting further back depends on the driver's form. The hypothesis, written down before fitting, was that good form softens a bad grid. Since both features are "lower is better", that means $c < 0$. The fitted coefficient is **−0.48**.
+
+- **Why centre first:** with raw values, a strong driver starting P10 (10 × 2 = 20) and a weak one starting P2 (2 × 10 = 20) get the same product, and the product correlates strongly with `LogGrid` itself. After centring, the product is positive when both features are on the same side of average and negative when they disagree, as with a fast driver starting out of place.
+- **Why `DriverForm`'s coefficient moved from −0.16 to −0.53:** after centring, each main effect is its effect when the other feature is at its average. The form signal that was mixed into the grid term now has its own column.
+- **Why the hit rates barely move:** the interaction mostly changes the probabilities of strong drivers starting P5 to P12. That rarely changes which three names come top, but it is exactly what matters when pricing a bet, and log loss picks it up in both seasons.
+
+The gains are small (about 2% of log loss), but they go the same way in 2025 and 2026, and the sign was predicted in advance rather than found by searching. A bootstrap over races would put a confidence interval on them.
+
+### Current model
+
+Logistic regression on `LogGrid`, the other seven features and `GridPaceInteraction`, with `LogisticRegression()` at its default settings (`C=1.0`, L2 penalty). Features are scaled with `StandardScaler` fitted on 2022–2024, and each race's probabilities are rescaled to add up to 3.
+
+| Feature | Coefficient |
+| --- | --- |
+| `LogGrid` | −1.78 |
+| `TeamForm` | −0.82 |
+| `DriverForm` | −0.53 |
+| `GridPaceInteraction` | −0.48 |
+| `Reliability` | +0.21 |
+| `GapToTeammate` | −0.18 |
+| `ConstructorPoints` | +0.11 |
+| `PercentageDifference` | +0.08 |
+| `DriverShare` | +0.07 |
+
+### Las Vegas prediction
+
+Made with `notebooks/05_predict.ipynb` and committed before the race (commit `d9e877c`), using `LogGrid` plus the other seven features. `GridPaceInteraction` was added afterwards. The model was refitted on 2022 up to 2026 round 20. The Vegas drivers' features were built with the same functions as the training data, from qualifying and earlier races only. A dry run on 2026 São Paulo first reproduced the features stored in `races_clean.csv` exactly.
+
+| | Driver | Grid | Podium probability |
+| --- | --- | --- | --- |
+| P1 | Verstappen (Red Bull Racing) | 1 | 85% |
+| P2 | Russell (Mercedes) | 2 | 58% |
+| P3 | Norris (McLaren) | 3 | 50% |
+
+Next:
+
+- Add `GridPaceInteraction` to `05_predict.ipynb` so the prediction step matches the current model.
+- A conditional logit (a softmax over the drivers in each race), which compares drivers against each other instead of scoring each one alone.
