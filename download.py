@@ -1,4 +1,4 @@
-"""Download every F1 session from 2022 to today into data/raw/, one CSV per session.
+"""Download every F1 session from 2018 to today into data/raw/, one CSV per session (no sprints before 2022).
 
 Run from the repo root:   python download.py
 Safe to stop and rerun: sessions already saved are skipped.
@@ -7,6 +7,7 @@ Order: all qualifying, sprint and race results first (fast, and all the roadmap
 needs), then practice and sprint qualifying (slow). FastF1 allows 500 requests
 an hour, so when that limit is hit the script waits and carries on by itself.
 """
+import sys
 import time
 from pathlib import Path
 
@@ -16,8 +17,14 @@ from fastf1.exceptions import FastF1CriticalError, RateLimitExceededError
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'data' / 'raw'
-YEARS = range(2022, 2027)
+YEARS = range(2018, 2027)   # practice lap timing only exists from 2018
+# Optional year range:   python download.py 2018 2021   (first and last year, both included)
+if len(sys.argv) == 3:
+    YEARS = range(int(sys.argv[1]), int(sys.argv[2]) + 1)
 WAIT_MINUTES = 10            # pause after hitting the hourly request limit
+# Before 2022 only practice, qualifying and race are downloaded: the three 2021 sprints are skipped
+SPRINT_CODES = {'S', 'SQ', 'SS'}
+FIRST_SPRINT_YEAR = 2022
 
 # Full session name in the schedule -> short code used in file names
 CODES = {
@@ -50,6 +57,8 @@ for year in YEARS:
             code = CODES.get(name)
             if code is None:
                 continue                                  # blank slot or unknown session
+            if code in SPRINT_CODES and year < FIRST_SPRINT_YEAR:
+                continue                                  # 2021 sprints: skipped on purpose
             start = event[f'Session{i}DateUtc']
             if pd.isna(start) or start > now:
                 continue                                  # hasn't happened yet

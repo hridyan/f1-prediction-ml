@@ -1,0 +1,21 @@
+DriverNumber,BroadcastName,Abbreviation,DriverId,TeamName,TeamColor,TeamId,FirstName,LastName,FullName,HeadshotUrl,CountryCode,Position,ClassifiedPosition,GridPosition,Q1,Q2,Q3,Time,Status,Points,Laps,Year,Round,EventName,Session
+3,D RICCIARDO,RIC,ricciardo,Red Bull Racing,1E41FF,red_bull,Daniel,Ricciardo,Daniel Ricciardo,,,1.0,1.0,,0 days 00:01:15.866000,0 days 00:01:15.845000,0 days 00:01:14.759000,,,,,2018,19,Mexican Grand Prix,Q
+33,M VERSTAPPEN,VER,max_verstappen,Red Bull Racing,1E41FF,red_bull,Max,Verstappen,Max Verstappen,,,2.0,2.0,,0 days 00:01:15.756000,0 days 00:01:15.640000,0 days 00:01:14.785000,,,,,2018,19,Mexican Grand Prix,Q
+44,L HAMILTON,HAM,hamilton,Mercedes,00D2BE,mercedes,Lewis,Hamilton,Lewis Hamilton,,,3.0,3.0,,0 days 00:01:15.673000,0 days 00:01:15.644000,0 days 00:01:14.894000,,,,,2018,19,Mexican Grand Prix,Q
+5,S VETTEL,VET,vettel,Ferrari,DC0000,ferrari,Sebastian,Vettel,Sebastian Vettel,,,4.0,4.0,,0 days 00:01:16.089000,0 days 00:01:15.715000,0 days 00:01:14.970000,,,,,2018,19,Mexican Grand Prix,Q
+77,V BOTTAS,BOT,bottas,Mercedes,00D2BE,mercedes,Valtteri,Bottas,Valtteri Bottas,,,5.0,5.0,,0 days 00:01:15.580000,0 days 00:01:15.923000,0 days 00:01:15.160000,,,,,2018,19,Mexican Grand Prix,Q
+7,K RAIKKONEN,RAI,raikkonen,Ferrari,DC0000,ferrari,Kimi,Räikkönen,Kimi Räikkönen,,,6.0,6.0,,0 days 00:01:16.446000,0 days 00:01:15.996000,0 days 00:01:15.330000,,,,,2018,19,Mexican Grand Prix,Q
+27,N HULKENBERG,HUL,hulkenberg,Renault,FFF500,renault,Nico,Hulkenberg,Nico Hulkenberg,,,7.0,7.0,,0 days 00:01:16.498000,0 days 00:01:16.126000,0 days 00:01:15.827000,,,,,2018,19,Mexican Grand Prix,Q
+55,C SAINZ,SAI,sainz,Renault,FFF500,renault,Carlos,Sainz,Carlos Sainz,,,8.0,8.0,,0 days 00:01:16.813000,0 days 00:01:16.188000,0 days 00:01:16.084000,,,,,2018,19,Mexican Grand Prix,Q
+16,C LECLERC,LEC,leclerc,Sauber,9B0000,sauber,Charles,Leclerc,Charles Leclerc,,,9.0,9.0,,0 days 00:01:16.862000,0 days 00:01:16.320000,0 days 00:01:16.189000,,,,,2018,19,Mexican Grand Prix,Q
+9,M ERICSSON,ERI,ericsson,Sauber,9B0000,sauber,Marcus,Ericsson,Marcus Ericsson,,,10.0,10.0,,0 days 00:01:16.701000,0 days 00:01:16.633000,0 days 00:01:16.513000,,,,,2018,19,Mexican Grand Prix,Q
+31,E OCON,OCO,ocon,Racing Point,f596c8,force_india,Esteban,Ocon,Esteban Ocon,,,11.0,11.0,,0 days 00:01:16.252000,0 days 00:01:16.844000,,,,,,2018,19,Mexican Grand Prix,Q
+14,F ALONSO,ALO,alonso,McLaren,FF8700,mclaren,Fernando,Alonso,Fernando Alonso,,,12.0,12.0,,0 days 00:01:16.857000,0 days 00:01:16.871000,,,,,,2018,19,Mexican Grand Prix,Q
+11,S PEREZ,PER,perez,Racing Point,f596c8,force_india,Sergio,Perez,Sergio Perez,,,13.0,13.0,,0 days 00:01:16.242000,0 days 00:01:17.167000,,,,,,2018,19,Mexican Grand Prix,Q
+28,B HARTLEY,HAR,brendon_hartley,Toro Rosso,469BFF,toro_rosso,Brendon,Hartley,Brendon Hartley,,,14.0,14.0,,0 days 00:01:16.682000,0 days 00:01:17.184000,,,,,,2018,19,Mexican Grand Prix,Q
+10,P GASLY,GAS,gasly,Toro Rosso,469BFF,toro_rosso,Pierre,Gasly,Pierre Gasly,,,15.0,15.0,,0 days 00:01:16.828000,,,,,,,2018,19,Mexican Grand Prix,Q
+8,R GROSJEAN,GRO,grosjean,Haas F1 Team,828282,haas,Romain,Grosjean,Romain Grosjean,,,16.0,16.0,,0 days 00:01:16.911000,,,,,,,2018,19,Mexican Grand Prix,Q
+2,S VANDOORNE,VAN,vandoorne,McLaren,FF8700,mclaren,Stoffel,Vandoorne,Stoffel Vandoorne,,,17.0,17.0,,0 days 00:01:16.966000,,,,,,,2018,19,Mexican Grand Prix,Q
+20,K MAGNUSSEN,MAG,kevin_magnussen,Haas F1 Team,828282,haas,Kevin,Magnussen,Kevin Magnussen,,,18.0,18.0,,0 days 00:01:17.599000,,,,,,,2018,19,Mexican Grand Prix,Q
+18,L STROLL,STR,stroll,Williams,FFFFFF,williams,Lance,Stroll,Lance Stroll,,,19.0,19.0,,0 days 00:01:17.689000,,,,,,,2018,19,Mexican Grand Prix,Q
+35,S SIROTKIN,SIR,sirotkin,Williams,FFFFFF,williams,Sergey,Sirotkin,Sergey Sirotkin,,,20.0,20.0,,0 days 00:01:17.886000,,,,,,,2018,19,Mexican Grand Prix,Q
